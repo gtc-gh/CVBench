@@ -1,0 +1,5 @@
+# Gemini Batch API evaluation (evaluation/gemini/).
+google-genai
+pandas
+Pillow
+PyYAML

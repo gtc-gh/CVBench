@@ -1,0 +1,29 @@
+# Run it with evaluation/run_hf.py (Transformers 5.26 or newer, which has the model built in).
+model:
+  name: allenai/Molmo2-8B
+  revision: e28fa28597e5ec5e0cca2201dd8ab33d48bc4a1b
+  fallback_extractor_model: gemini-2.5-flash-lite  # reads answers the rule-based parser cannot (GEMINI_API_KEY)
+
+data:
+  spatial_json: annotations/annotations_spatial.json
+  temporal_json: annotations/annotations_temporal.json
+
+output:
+  results_dir: results
+  logs_dir: logs
+  run_name: molmo2_8b
+
+inference:
+  max_frames: 8
+  max_images: 32
+  target_size: [796, 448]
+  max_model_len: 36864
+  max_tokens: 16
+  temperature: 0.0
+  dtype: bfloat16
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.9
+  system_in_user: true        # the chat template has no system role: the system prompt opens the user text
+  images_first: true          # the model takes all images first: the text names them ("Image 5: Frame 2, view1")
+
+prompts_config: prompts.yaml

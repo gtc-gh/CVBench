@@ -1,0 +1,32 @@
+model:
+  name: Qwen/Qwen3.8-Flash-Next
+  revision: 812d96e10a0dd82b69d749e68693698cf6c36daa
+  fallback_extractor_model: gemini-2.5-flash-lite  # reads answers the rule-based parser cannot (GEMINI_API_KEY)
+
+data:
+  spatial_json: annotations/annotations_spatial.json
+  temporal_json: annotations/annotations_temporal.json
+
+output:
+  results_dir: results
+  logs_dir: logs
+  run_name: qwen38_flash_next
+
+inference:
+  max_frames: 8
+  max_images: 32
+  target_size: [796, 448]
+  max_model_len: 16384
+  max_tokens: 16
+  temperature: 0.0
+  dtype: bfloat16
+  tensor_parallel_size: 4   # four 80 GB GPUs in one node (run with --max_num_seqs 16); about 110 GB of host memory
+  gpu_memory_utilization: 0.9
+  chat_template_kwargs:
+    enable_thinking: false    # answer directly: the model thinks first by default
+  vllm_kwargs:                # more arguments of vllm.LLM
+    enable_prefix_caching: false
+    max_num_batched_tokens: 16384
+    moe_backend: triton       # as in the vLLM recipe of this model for H100
+
+prompts_config: prompts.yaml

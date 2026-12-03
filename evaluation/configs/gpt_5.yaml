@@ -1,0 +1,29 @@
+# GPT-5 with the OpenAI Batch API (evaluation/openai_batch/)
+
+model:
+  name: "gpt-5"
+  fallback_extractor_model: "gemini-2.5-flash-lite"  # reads answers the rule-based parser cannot (GEMINI_API_KEY)
+  api_key: ""                  # or set OPENAI_API_KEY, or pass --api_key
+  reasoning_effort: null       # minimal, low, medium or high; null = API default
+  temperature: null            # GPT-5 models only accept the default temperature
+  max_completion_tokens: null
+
+data:
+  spatial_json: "annotations/annotations_spatial.json"
+  temporal_json: "annotations/annotations_temporal.json"
+
+output:
+  results_dir: "results"
+  logs_dir: "logs"
+  run_name: "gpt_5"
+
+batch:
+  target_size: [796, 448]
+  image_quality: 90
+  image_detail: "auto"
+  max_frames: 0                # 0 = every frame of a clip
+  max_requests: 50000          # requests per batch job
+  max_file_mb: 180             # Batch API input files are limited to 200 MB
+  poll_interval_sec: 60
+
+prompts_config: "prompts.yaml"

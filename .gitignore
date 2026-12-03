@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+.DS_Store
+.idea/
+.vscode/
+# benchmark images: data release and the built Ego-Exo4D images
+/data
+/logs
+/results

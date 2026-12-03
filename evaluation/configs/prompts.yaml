@@ -1,0 +1,35 @@
+# ==============================================================================
+# CVBench Benchmark Prompts Configuration
+# (Universal across all models and evaluation settings)
+# ==============================================================================
+
+prompts:
+  big_model_system_prompt: |
+    You are an expert in multi-view human understanding and 3D spatial/temporal reasoning. You must answer strictly with one single letter from [A, B, C, D, E]. Do not add any explanation or extra text. Directly answer.
+
+  extractor_system_prompt: |
+    You are an answer extractor. You will be given the raw text output from an AI model. Your job is to identify the final selected option from [A, B, C, D, E]. Output ONLY the single letter. If no clear letter is found, output 'Invalid'.
+
+  user_instruction_template: |
+    You are given synchronized views/clips of the same scene.
+
+    Question:
+    {question}
+
+    Options:
+    A) {optA}
+    B) {optB}
+    C) {optC}
+    D) {optD}
+    E) {optE}
+
+    Output:
+    Answer with exactly ONE letter from [A, B, C, D, E], e.g., just "C". 
+    No explanation. Only one letter.
+
+  options:
+    - "A"
+    - "B"
+    - "C"
+    - "D"
+    - "E"

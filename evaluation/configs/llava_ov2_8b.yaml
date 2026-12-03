@@ -1,0 +1,27 @@
+model:
+  name: lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct
+  trust_remote_code: true     # the model repository brings its own processor code
+  revision: 878cde7e04fd962a6082951d8f83083a73fea588
+  fallback_extractor_model: gemini-2.5-flash-lite  # reads answers the rule-based parser cannot (GEMINI_API_KEY)
+
+data:
+  spatial_json: annotations/annotations_spatial.json
+  temporal_json: annotations/annotations_temporal.json
+
+output:
+  results_dir: results
+  logs_dir: logs
+  run_name: llava_ov2_8b
+
+inference:
+  max_frames: 8
+  max_images: 32
+  target_size: [796, 448]
+  max_model_len: 20480
+  max_tokens: 16
+  temperature: 0.0
+  dtype: bfloat16
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.9
+
+prompts_config: prompts.yaml

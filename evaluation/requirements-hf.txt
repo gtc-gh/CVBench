@@ -1,0 +1,10 @@
+# Hugging Face Transformers evaluation (evaluation/run_hf.py): models vLLM does not support,
+# or a fallback when vLLM does not run.
+transformers==5.17.0  # Molmo2 / Molmo3 need 5.26 or newer (run with 5.27.1)
+torch
+torchvision
+accelerate
+google-genai    # answer extraction with gemini-2.5-flash-lite
+pandas
+Pillow
+PyYAML

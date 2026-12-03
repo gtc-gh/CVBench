@@ -1,0 +1,27 @@
+# Gemini-2.5-Flash with the Gemini Batch API (evaluation/gemini/)
+
+model:
+  name: "gemini-2.5-flash"
+  fallback_extractor_model: "gemini-2.5-flash-lite"  # reads answers the rule-based parser cannot
+  api_key: ""                  # or set GEMINI_API_KEY, or pass --api_key
+  temperature: 0.0
+  include_thoughts: true
+
+data:
+  spatial_json: "annotations/annotations_spatial.json"
+  temporal_json: "annotations/annotations_temporal.json"
+
+output:
+  results_dir: "results"
+  logs_dir: "logs"
+  run_name: "gemini_25_flash"
+
+batch:
+  target_size: [796, 448]
+  image_quality: 90
+  max_frames: 0                # 0 = every frame of a clip
+  max_requests: 300            # requests per batch job
+  max_file_mb: 500             # size of one request file
+  poll_interval_sec: 60
+
+prompts_config: "prompts.yaml"

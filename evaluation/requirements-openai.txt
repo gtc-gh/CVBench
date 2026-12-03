@@ -1,0 +1,6 @@
+# OpenAI Batch API evaluation (evaluation/openai_batch/).
+openai
+google-genai    # answer extraction with gemini-2.5-flash-lite
+pandas
+Pillow
+PyYAML

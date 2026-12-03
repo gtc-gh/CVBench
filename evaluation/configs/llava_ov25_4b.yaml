@@ -1,0 +1,28 @@
+# Not supported by vLLM: run it with evaluation/run_hf.py (Transformers 5.17).
+model:
+  name: lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct
+  trust_remote_code: true     # the model repository brings its own processor code
+  revision: eb4e96e7a4203b8283120d34cdc27bea6abee2b7
+  fallback_extractor_model: gemini-2.5-flash-lite  # reads answers the rule-based parser cannot (GEMINI_API_KEY)
+
+data:
+  spatial_json: annotations/annotations_spatial.json
+  temporal_json: annotations/annotations_temporal.json
+
+output:
+  results_dir: results
+  logs_dir: logs
+  run_name: llava_ov25_4b
+
+inference:
+  max_frames: 8
+  max_images: 32
+  target_size: [796, 448]
+  max_model_len: 16384
+  max_tokens: 16
+  temperature: 0.0
+  dtype: bfloat16
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.9
+
+prompts_config: prompts.yaml

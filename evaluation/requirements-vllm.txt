@@ -1,0 +1,13 @@
+# Open-model evaluation (evaluation/run_vllm.py).
+# Tested with Python 3.12 on Linux x86-64 (torch 2.13 CUDA 13 wheels pulled in by vLLM).
+# vLLM compiles some kernels on first use: keep a CUDA toolkit nvcc >= 12.8 first on PATH
+# (or set CUDA_HOME), see README.md.
+# Versions: Qwen2.5-VL as pinned below; Qwen3.5 / 3.6 / 3.8 and LLaVA-OneVision-2 were run with
+# vllm 0.35.0 (transformers 5.25.1), Qwen4 with vllm 0.36.0rc0 (transformers 5.27.1).
+vllm==0.30.0
+transformers==5.17.0
+ninja
+google-genai    # answer extraction with gemini-2.5-flash-lite
+pandas
+Pillow
+PyYAML

@@ -1,0 +1,31 @@
+model:
+  name: Qwen/Qwen3.8-27B
+  revision: 37561816e66b5b9153b1b64c10968c18c1e6f4a0
+  fallback_extractor_model: gemini-2.5-flash-lite  # reads answers the rule-based parser cannot (GEMINI_API_KEY)
+
+data:
+  spatial_json: annotations/annotations_spatial.json
+  temporal_json: annotations/annotations_temporal.json
+
+output:
+  results_dir: results
+  logs_dir: logs
+  run_name: qwen38_27b
+
+inference:
+  max_frames: 8
+  max_images: 32
+  target_size: [796, 448]
+  max_model_len: 16384
+  max_tokens: 16
+  temperature: 0.0
+  dtype: bfloat16
+  tensor_parallel_size: 1   # one 80 GB GPU (run with --max_num_seqs 16); use --tp 2 on smaller GPUs
+  gpu_memory_utilization: 0.9
+  chat_template_kwargs:
+    enable_thinking: false    # answer directly: the model thinks first by default
+  vllm_kwargs:                # more arguments of vllm.LLM
+    enable_prefix_caching: false
+    max_num_batched_tokens: 16384
+
+prompts_config: prompts.yaml
