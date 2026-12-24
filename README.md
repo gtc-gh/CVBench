@@ -67,11 +67,21 @@ MultiviewX images are distributed under CC BY-SA 4.0); see the data release.
 ## Citation
 
 ```bibtex
-@inproceedings{guo2026beyond,
-  title={Beyond single-view sufficiency: Cvbench for cross-view human understanding},
-  author={Guo, Tianchen and Liu, Chen and Yu, Xin},
-  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-  pages={7154--7164},
-  year={2026}
+@InProceedings{Guo_2026_CVPR,
+    author    = {Guo, Tianchen and Liu, Chen and Yu, Xin},
+    title     = {Beyond Single-View Sufficiency: CVBench for Cross-View Human Understanding},
+    booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+    month     = {June},
+    year      = {2026},
+    pages     = {7154-7164}
+}
+
+@InProceedings{Guo_2027_WACV,
+    author    = {Guo, Tianchen and Zhang, Tengyue and Liu, Chen and Chen, Ling and Yu, Xin},
+    title     = {Humans in Space: Can MLLMs Construct Human-Centric Spatial Understanding via Active Exocentric Exploration?},
+    booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+    month     = {January},
+    year      = {2027},
+    pages     = {5525-5536}
 }
 ```
